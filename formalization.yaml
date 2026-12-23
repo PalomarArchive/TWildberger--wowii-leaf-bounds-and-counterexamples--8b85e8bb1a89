@@ -1,0 +1,191 @@
+version: v0.4
+project:
+  name: 'Written on the Wall II: Universal Spanning-Tree Leaf Bounds for Conjectures 3 and 6 and Structural Disproofs of Conjectures 60, 62, 87, 88, 90, 132, 210, and 214'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of ten results from Ermelinda DeLaVina's
+    Written on the Wall II (Conjectures of Graffiti.pc) catalog, matching
+    google-deepmind/formal-conjectures (commit e67fd72ee1f47cc0f1056536be90f642ba124d55) character
+    for character: (1) two universal lower bounds on the maximum spanning-tree leaf number Ls(G) for
+    every connected nontrivial finite simple graph G — Conjecture 3
+    (G.indepDominationNumber * MaxTemp G <= Ls G, proved by extending any vertex star to a spanning
+    tree with at least deg(v) leaves and extending {v} to a maximal independent set inside V \ N(v)
+    of cardinality at most n - deg(v)) and Conjecture 6
+    (1 + n - matchingNumber G - indepNum G <= Ls G, proved by growing a maximal paired independent-
+    matched subtree of order 2k + 1, attaching V \ D directly as leaves, and extracting either a
+    base leaf or an alternating-chain augmenting matching of size k + 1); and (2) structural
+    zero-native_decide counterexample disproofs for eight extremal induced-forest, induced-bipartite,
+    induced-path, and sufficient-Hamiltonicity conjectures: Conjecture 60 (10-vertex witness with
+    gamma >= 4, tree >= 6, f <= 6), Conjecture 62 (9-vertex witness with gamma >= 3, lambda_max >= 4,
+    f <= 5), Conjecture 87 (9-vertex witness with b >= 8, lambda(4) <= 2, Delta(G^c) <= 4),
+    Conjecture 88 (5-vertex butterfly with b >= 4, sum_v lambda(v) <= 6, sum_v deg_{G^c}(v) = 8),
+    Conjecture 90 (9-vertex witness with b >= 6, f <= 5, sum_v lambda(v) <= 14 so floor(2^(14/9)) = 2),
+    Conjecture 132 (11-vertex witness with min-degree neighbor set |N(A)| = 1, rad >= 3, path <= 5),
+    Conjecture 210 (10-vertex K_6 + cut-vertex witness with lower complement median 3,
+    lambda_min(G^c) >= 2, and no Hamiltonian walk), and Conjecture 214 (12-vertex triangle with three
+    3-vertex pendant paths satisfying gamma_2(G^c) <= 3, |M| >= 9, and three degree-1 leaves
+    forbidding any Hamiltonian walk).
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - '05C05'
+  - '05C69'
+  - '05C70'
+  - '05C45'
+  - '05C35'
+  - '68V20'
+sources:
+- title: 'Written on the Wall II: Conjectures of Graffiti.pc'
+  authors:
+  - Ermelinda DeLaVina
+  type: web
+  relationship: formalizes
+  id: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
+  location: 'Conjectures 3, 6, 60, 62, 87, 88, 90, 132, 210, and 214'
+  note: >-
+    Records Graffiti.pc conjectures 3 and 6 on the maximum leaf number Ls(G) of spanning trees and
+    conjectures 60, 62, 87, 88, 90, 132, 210, and 214 on domination, induced trees and forests,
+    induced bipartite subgraphs, local neighborhood independence, radius, induced paths, and
+    Hamiltonian paths.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/tree/e67fd72ee1f47cc0f1056536be90f642ba124d55
+  relationship: aligns_with
+  note: >-
+    Aligns verbatim with
+    FormalConjectures/WrittenOnTheWallII/GraphConjecture{3,6,60,62,87,88,90,132,210,214}.lean and
+    FormalConjecturesForMathlib/Combinatorics/SimpleGraph/{SpanningTree,Temperature,Matching,Domination,Independence,LargestInducedTree,Induced,VertexDistance,Degrees}.lean
+    at google-deepmind/formal-conjectures commit e67fd72ee1f47cc0f1056536be90f642ba124d55.
+status:
+  scope: >-
+    Complete unconditional Lean 4.36.0 proofs of
+    WrittenOnTheWallII.GraphConjecture3.conjecture3,
+    WrittenOnTheWallII.GraphConjecture6.conjecture6,
+    WrittenOnTheWallII.GraphConjecture60.conjecture60,
+    WrittenOnTheWallII.GraphConjecture62.conjecture62,
+    WrittenOnTheWallII.GraphConjecture87.conjecture87,
+    WrittenOnTheWallII.GraphConjecture88.conjecture88,
+    WrittenOnTheWallII.GraphConjecture90.conjecture90,
+    WrittenOnTheWallII.GraphConjecture132.conjecture132,
+    WrittenOnTheWallII.GraphConjecture210.conjecture210, and
+    WrittenOnTheWallII.GraphConjecture214.conjecture214 over stock Mathlib v4.36.0 (0 placeholders,
+    0 custom axioms, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom and
+      declaration-skeleton parity check, Challenge/Solution constant AST parity verifier, and
+      external leanchecker --fresh Solution replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for character-for-character helper definition and theorem-signature parity with
+    google-deepmind/formal-conjectures commit e67fd72ee1f47cc0f1056536be90f642ba124d55,
+    non-vacuity of sInf/sSup graph invariants, zero native_decide usage, and standard axiom
+    footprint [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: WrittenOnTheWallII
+  statements:
+  - source: 'DeLaVina WOWII Conjecture 3 (G.indepDominationNumber * MaxTemp G <= Ls G for all connected nontrivial simple graphs)'
+    lean: WrittenOnTheWallII.GraphConjecture3.conjecture3
+    module: Solution
+    status: proved
+    note: >-
+      Proved unconditionally for every connected nontrivial finite simple graph G by combining
+      max_indep_containing_card_le (extending {v} to a maximal independent set inside V \ N(v), so
+      i(G) <= n - deg(v)) with degree_le_Ls (extending the star at v to a spanning tree of G having
+      at least deg(v) leaves via the tree handshaking identity).
+  - source: 'DeLaVina WOWII Conjecture 6 (1 + n(G) - matchingNumber G - alpha(G) <= Ls G for all connected nontrivial simple graphs)'
+    lean: WrittenOnTheWallII.GraphConjecture6.conjecture6
+    module: Solution
+    status: proved
+    note: >-
+      Proved unconditionally for every connected nontrivial finite simple graph G by growing a
+      maximal PairedTree G k on |D| = 2k + 1 vertices (independent set |I| = k + 1, k matched pairs),
+      attaching V \ D directly as leaves of D, and selecting the maximum index reachable by an
+      alternating ReachChain from 0 to certify either n - 2k leaves with nu(G) >= k or n - (2k + 1)
+      leaves with an augmented matching of size k + 1.
+  - source: 'DeLaVina WOWII Conjecture 60 disproof (gamma(G) + floor(tree(G) / 2) <= f(G) fails on a 10-vertex connected graph)'
+    lean: WrittenOnTheWallII.GraphConjecture60.conjecture60
+    module: Solution
+    status: proved
+    note: >-
+      Exhibits a 10-vertex connected graph on Fin 10 with gamma(G) >= 4 (no 3-subset dominates),
+      tree(G) >= 6 (5-step leaf-insertion tree {3, 7, 0, 9, 1, 6}), and f(G) <= 6 via a 5+5 vertex
+      partition bounding acyclic intersections to at most 3 + 3 = 6.
+  - source: 'DeLaVina WOWII Conjecture 62 disproof (gamma(G) + lambda_max(G) - 1 <= f(G) fails on a 9-vertex connected graph)'
+    lean: WrittenOnTheWallII.GraphConjecture62.conjecture62
+    module: Solution
+    status: proved
+    note: >-
+      Exhibits a 9-vertex connected graph on Fin 9 with gamma(G) >= 3 (no 2-subset dominates),
+      lambda(1) >= 4 via independent neighborhood subset {5, 6, 7, 8}, and f(G) <= 5 via hub
+      symmetry on {1, 2} and induced C_3/C_4/C_5 cycle obstructions on every 6-subset.
+  - source: 'DeLaVina WOWII Conjecture 87 disproof (b(G) <= 1 + lambda_min(G) + Delta(G^c) fails on a 9-vertex connected graph)'
+    lean: WrittenOnTheWallII.GraphConjecture87.conjecture87
+    module: Solution
+    status: proved
+    note: >-
+      Exhibits a 9-vertex connected graph on Fin 9 with 8-vertex induced bipartite subgraph
+      Fin 9 \ {4} (b(G) >= 8), two-clique cover {0, 7} union {1, 8} of N(4) (lambda(4) <= 2), and
+      Delta(G^c) <= 4 (8 <= 1 + 2 + 4 = 7, contradiction).
+  - source: 'DeLaVina WOWII Conjecture 88 disproof (b(G) <= 1 + lambda_avg(G) + deg_avg(G^c) fails on the 5-vertex butterfly graph)'
+    lean: WrittenOnTheWallII.GraphConjecture88.conjecture88
+    module: Solution
+    status: proved
+    note: >-
+      Exhibits the 5-vertex butterfly graph on Fin 5 with 4-vertex induced bipartite set {1, 2, 3, 4}
+      (b(G) >= 4), sum_v lambda(v) <= 2 + 1 + 1 + 1 + 1 = 6, and sum_v deg_{G^c}(v) = 8
+      (1 + 6/5 + 8/5 = 19/5 < 4).
+  - source: 'DeLaVina WOWII Conjecture 90 disproof (b(G) <= f(G) * floor(2^(lambda_avg(G))) / 2 fails on a 9-vertex connected graph)'
+    lean: WrittenOnTheWallII.GraphConjecture90.conjecture90
+    module: Solution
+    status: proved
+    note: >-
+      Exhibits a 9-vertex connected graph on Fin 9 with b(G) >= 6 ({0, 1, 2, 3, 5, 6}), f(G) <= 5
+      via a K_5 union C_4 vertex partition (<= 2 + 3), and sum_v lambda(v) <= 14 so
+      2^(14/9) < 3 (since 2^14 = 16384 < 19683 = 3^9), giving floor(2^lamAvg) <= 2 and RHS <= 5 < 6.
+  - source: 'DeLaVina WOWII Conjecture 132 disproof (2 * rad(G) / |N(A)| <= path(G) fails on an 11-vertex connected graph)'
+    lean: WrittenOnTheWallII.GraphConjecture132.conjecture132
+    module: Solution
+    status: proved
+    note: >-
+      Exhibits an 11-vertex connected graph on Fin 11 with unique minimum-degree leaf A = {10} and
+      |N(A)| = |{7}| = 1, explicit antipodal certificate rad(G) >= 3, and induced-path bound
+      path(G) <= 5 (2 * 3 / 1 = 6 > 5).
+  - source: 'DeLaVina WOWII Conjecture 210 disproof ((2/3) * lower_median(G^c) <= lambda_min(G^c) does not imply traceability)'
+    lean: WrittenOnTheWallII.GraphConjecture210.conjecture210
+    module: Solution
+    status: proved
+    note: >-
+      Exhibits a 10-vertex connected graph on Fin 10 (K_6 attached to cut-vertex 6 alongside leaf 7
+      and 2-path 8-9) with sorted complement degree sequence [3,3,3,3,3,4,4,7,8,8] (index 4 = 3),
+      lambda(G^c, v) >= 2 for every vertex v, and no Hamiltonian walk because endpoints {7, 9} are
+      forced by degree 1 while deleting cut-vertex 6 traps the suffix in {8, 9}.
+  - source: 'DeLaVina WOWII Conjecture 214 disproof (3 * gamma_2(G^c) <= |M| does not imply traceability)'
+    lean: WrittenOnTheWallII.GraphConjecture214.conjecture214
+    module: Solution
+    status: proved
+    note: >-
+      Exhibits a 12-vertex connected graph on Fin 12 (triangle {0, 1, 2} with three 3-vertex pendant
+      paths) satisfying gamma_2(G^c) <= 3 via {0, 1, 2}, |M| >= 9 (lambda = 2 on 9 vertices and
+      lambda <= 2 everywhere), and no Hamiltonian walk because three degree-1 leaves {5, 8, 11}
+      exceed the two-endpoint bound of any duplicate-free walk.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, and Ermelinda DeLaVina.

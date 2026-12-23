@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture3.conjecture3",
+    "WrittenOnTheWallII.GraphConjecture6.conjecture6",
+    "WrittenOnTheWallII.GraphConjecture60.conjecture60",
+    "WrittenOnTheWallII.GraphConjecture62.conjecture62",
+    "WrittenOnTheWallII.GraphConjecture87.conjecture87",
+    "WrittenOnTheWallII.GraphConjecture88.conjecture88",
+    "WrittenOnTheWallII.GraphConjecture90.conjecture90",
+    "WrittenOnTheWallII.GraphConjecture132.conjecture132",
+    "WrittenOnTheWallII.GraphConjecture210.conjecture210",
+    "WrittenOnTheWallII.GraphConjecture214.conjecture214"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
